@@ -42,7 +42,6 @@ export default function Search() {
     inputValue,
     getMenuProps,
     getInputProps,
-    getComboboxProps,
     getItemProps,
     highlightedIndex,
   } = useCombobox({
@@ -64,7 +63,7 @@ export default function Search() {
 
   return (
     <SearchStyles>
-      <div {...getComboboxProps()}>
+      <div>
         <input
           {...getInputProps({
             type: 'search',

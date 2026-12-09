@@ -1,6 +1,4 @@
 import Router from 'next/router';
-import { ApolloProvider } from '@apollo/client';
-
 import Nprogress from 'nprogress';
 import Page from '../components/Page';
 import '../components/styles/nprogress.css';
@@ -11,15 +9,13 @@ Router.events.on('routeChangeStart', () => Nprogress.start());
 Router.events.on('routeChangeComplete', () => Nprogress.done());
 Router.events.on('routeChangeError', () => Nprogress.done());
 
-function MyApp({ Component, pageProps, apollo }) {
+function MyApp({ Component, pageProps }) {
   return (
-    <ApolloProvider client={apollo}>
       <CartStateProvider>
         <Page>
           <Component {...pageProps} />
         </Page>
       </CartStateProvider>
-    </ApolloProvider>
   );
 }
 

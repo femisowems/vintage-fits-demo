@@ -1,6 +1,6 @@
 # 🛍️ Vintage Fits — Demo (Frontend)
 
-The **Next.js 10** storefront for Vintage Fits. A fully functional e-commerce UI powered by Apollo Client, Styled Components, and Stripe — consuming the Keystone.js GraphQL API from `vintage-fits-server`.
+The **Next.js 15** storefront for Vintage Fits. A fully functional e-commerce UI powered by Apollo Client, Styled Components, and Stripe — consuming the Keystone.js GraphQL API from `vintage-fits-server`.
 
 ---
 
@@ -8,7 +8,7 @@ The **Next.js 10** storefront for Vintage Fits. A fully functional e-commerce UI
 
 | Detail | Value |
 |--------|-------|
-| Framework | Next.js 10 |
+| Framework | Next.js 15 |
 | Styling | Styled Components 5 |
 | GraphQL Client | Apollo Client 3 |
 | Payments | Stripe (`@stripe/react-stripe-js`) |
