@@ -2,6 +2,16 @@ import PropTypes from 'prop-types';
 import styled, { createGlobalStyle } from 'styled-components';
 import Header from './Header';
 import Cart from './Cart';
+import { demoMode } from '../config';
+
+const DemoBanner = styled.p`
+  margin: 0;
+  padding: 0.8rem 2rem;
+  text-align: center;
+  font-size: 1.3rem;
+  background: var(--black);
+  color: white;
+`;
 
 const GlobalStyles = createGlobalStyle`
   @font-face {
@@ -60,6 +70,12 @@ export default function Page({ children }) {
   return (
     <div>
       <GlobalStyles />
+      {demoMode && (
+        <DemoBanner>
+          Demo mode — sample catalogue, cart and checkout are simulated. No
+          real orders or payments.
+        </DemoBanner>
+      )}
       <Header />
       <Cart />
       <InnerStyles>{children}</InnerStyles>
