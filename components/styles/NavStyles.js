@@ -4,6 +4,7 @@ const NavStyles = styled.ul`
   margin: 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-self: end;
   font-size: 2rem;
   a,
@@ -19,8 +20,9 @@ const NavStyles = styled.ul`
     border: 0;
     cursor: pointer;
     @media (max-width: 700px) {
-      font-size: 10px;
-      padding: 0 10px;
+      font-size: 1.4rem;
+      padding: 0 1rem;
+      min-height: 44px;
     }
     &:before {
       content: '';
@@ -53,7 +55,7 @@ const NavStyles = styled.ul`
         width: calc(100% - 60px);
       }
       @media (max-width: 700px) {
-        width: calc(100% - 10px);
+        width: calc(100% - 20px);
       }
     }
   }
@@ -62,6 +64,15 @@ const NavStyles = styled.ul`
     width: 100%;
     justify-content: center;
     font-size: 1.5rem;
+  }
+  @media (max-width: 700px) {
+    justify-self: stretch;
+    justify-content: space-between;
+    a,
+    button {
+      font-size: 1.3rem;
+      padding: 0 0.7rem;
+    }
   }
 `;
 

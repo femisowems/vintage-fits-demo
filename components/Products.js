@@ -26,13 +26,24 @@ export const ALL_PRODUCTS_QUERY = gql`
 
 const ProductsListStyles = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
   grid-gap: 4rem;
   margin: 4rem 0;
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-gap: 1.6rem;
+    margin: 2rem 0;
+  }
+  @media (max-width: 380px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 `;
 
 const PageHeader = styled.header`
   margin-bottom: 6rem;
+  @media (max-width: 700px) {
+    margin-bottom: 2.4rem;
+  }
   text-align: center;
   h1 {
     font-size: 5rem;
@@ -43,12 +54,19 @@ const PageHeader = styled.header`
     background: linear-gradient(90deg, var(--black), var(--red));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    @media (max-width: 700px) {
+      font-size: 3.2rem;
+      letter-spacing: -1px;
+    }
   }
   p {
     font-size: 1.8rem;
     color: var(--grey);
     max-width: 600px;
     margin: 0 auto;
+    @media (max-width: 700px) {
+      font-size: 1.6rem;
+    }
   }
 `;
 

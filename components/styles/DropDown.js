@@ -15,6 +15,7 @@ const DropDownItem = styled.div`
   ${(props) => (props.highlighted ? 'padding-left: 2rem;' : null)};
   display: flex;
   align-items: center;
+  min-height: 48px;
   border-left: 10px solid
     ${(props) => (props.highlighted ? props.theme.lightgrey : 'white')};
   img {
@@ -39,6 +40,11 @@ const SearchStyles = styled.div`
     padding: 10px;
     border: 0;
     font-size: 2rem;
+    min-height: 48px;
+    @media (max-width: 700px) {
+      font-size: 1.6rem;
+      padding: 1.2rem 1.6rem;
+    }
     &.loading {
       animation: ${glow} 0.5s ease-in-out infinite alternate;
     }

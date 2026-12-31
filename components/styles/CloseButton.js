@@ -8,6 +8,8 @@ const CloseButton = styled.button`
   position: absolute;
   z-index: 2;
   right: 0;
+  min-width: 48px;
+  min-height: 48px;
 `;
 
 export default CloseButton;

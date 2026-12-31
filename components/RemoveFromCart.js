@@ -6,6 +6,8 @@ const BigButton = styled.button`
   font-size: 3rem;
   background: none;
   border: 0;
+  min-width: 44px;
+  min-height: 44px;
   &:hover {
     color: var(--red);
     cursor: pointer;

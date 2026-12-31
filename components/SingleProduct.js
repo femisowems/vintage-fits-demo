@@ -26,11 +26,20 @@ const ProductStyles = styled.div`
     text-align: center;
     gap: 3rem;
   }
+  @media (max-width: 700px) {
+    padding: 1.6rem;
+    margin: 1.6rem auto;
+    gap: 2rem;
+    min-height: 0;
+  }
 
   .image-container {
     width: 100%;
     height: 600px;
     position: relative;
+    @media (max-width: 700px) {
+      height: min(90vw, 420px);
+    }
     overflow: hidden;
     border-radius: 4px;
     img {
@@ -49,7 +58,9 @@ const ProductStyles = styled.div`
       letter-spacing: 1px;
       color: var(--grey);
       margin-bottom: 2rem;
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       &:hover {
         color: var(--red);
       }
@@ -62,6 +73,11 @@ const ProductStyles = styled.div`
       line-height: 1;
       text-transform: uppercase;
       letter-spacing: -2px;
+      @media (max-width: 700px) {
+        font-size: 3.2rem;
+        letter-spacing: -1px;
+        overflow-wrap: break-word;
+      }
     }
 
     .price {
@@ -76,6 +92,11 @@ const ProductStyles = styled.div`
       line-height: 2;
       color: var(--grey);
       margin-bottom: 4rem;
+      @media (max-width: 700px) {
+        font-size: 1.6rem;
+        line-height: 1.7;
+        margin-bottom: 2.4rem;
+      }
     }
 
     .actions {
@@ -83,6 +104,22 @@ const ProductStyles = styled.div`
       gap: 2rem;
       @media (max-width: 1000px) {
         justify-content: center;
+      }
+      button {
+        background: var(--red);
+        color: white;
+        border: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        padding: 1.2rem 2.4rem;
+        min-height: 52px;
+        cursor: pointer;
+      }
+      @media (max-width: 700px) {
+        button {
+          width: 100%;
+        }
       }
     }
   }

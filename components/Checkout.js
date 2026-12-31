@@ -23,6 +23,10 @@ const CheckoutFormStyles = styled.form`
   padding: 1rem;
   display: grid;
   grid-gap: 1rem;
+  min-width: 0;
+  button {
+    width: 100%;
+  }
 `;
 
 const CREATE_ORDER_MUTATION = gql`

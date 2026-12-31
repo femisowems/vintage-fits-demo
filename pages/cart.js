@@ -9,6 +9,10 @@ import Checkout from '../components/Checkout';
 
 const CartPageStyles = styled.div`
   padding: 2rem;
+  @media (max-width: 700px) {
+    padding: 1.6rem;
+    margin-top: 1.6rem;
+  }
   background: white;
   border: 1px solid var(--offWhite);
   box-shadow: var(--bs);
@@ -35,6 +39,11 @@ const CartPageStyles = styled.div`
     justify-content: flex-end;
     align-items: center;
     gap: 4rem;
+    @media (max-width: 700px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.6rem;
+    }
 
     p {
       font-size: 3rem;
@@ -67,6 +76,9 @@ const CartPageStyles = styled.div`
 
   .empty-state {
     padding: 10rem;
+    @media (max-width: 700px) {
+      padding: 4rem 1.6rem;
+    }
     text-align: center;
     display: flex;
     flex-direction: column;

@@ -14,6 +14,13 @@ const Title = styled.h3`
     text-align: center;
     color: white;
     padding: 0 1rem;
+    @media (max-width: 900px) {
+      font-size: 2rem;
+      padding: 0 0.6rem;
+    }
+  }
+  @media (max-width: 900px) {
+    margin-top: -2rem;
   }
 `;
 

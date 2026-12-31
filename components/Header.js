@@ -16,6 +16,17 @@ const Logo = styled.h1`
     text-decoration: none;
     text-transform: uppercase;
     padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 700px) {
+    font-size: 2.8rem;
+    margin-left: 1rem;
+    justify-self: start;
+    a {
+      padding: 0.4rem 0.8rem;
+    }
   }
 `;
 
@@ -23,10 +34,15 @@ const HeaderStyles = styled.header`
   .bar {
     border-bottom: 2px solid var(--black, black);
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     justify-content: space-between;
     align-items: center;
     padding: 1rem 0;
+    @media (max-width: 700px) {
+      padding: 0.6rem 0 0;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.4rem;
+    }
   }
 
   .sub-bar {

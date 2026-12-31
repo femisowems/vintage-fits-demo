@@ -9,6 +9,10 @@ const DemoBanner = styled.p`
   padding: 0.8rem 2rem;
   text-align: center;
   font-size: 1.3rem;
+  line-height: 1.45;
+  @media (max-width: 700px) {
+    padding: 0.8rem 1.2rem;
+  }
   background: var(--black);
   color: white;
 `;
@@ -44,6 +48,11 @@ const GlobalStyles = createGlobalStyle`
     line-height: 1.6;
     color: var(--black);
     background: var(--lightGrey);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  img {
+    max-width: 100%;
   }
   a {
     text-decoration: none;
@@ -64,6 +73,9 @@ const InnerStyles = styled.div`
   max-width: var(--maxWidth);
   margin: 0 auto;
   padding: 2rem;
+  @media (max-width: 700px) {
+    padding: 1.6rem 1.2rem 3rem;
+  }
 `;
 
 export default function Page({ children }) {

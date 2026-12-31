@@ -18,6 +18,9 @@ const Form = styled.form`
   border: 5px solid white;
   padding: 20px;
   font-size: 1.5rem;
+  @media (max-width: 700px) {
+    padding: 1.6rem;
+  }
   line-height: 1.5;
   font-weight: 600;
   label {
@@ -30,7 +33,12 @@ const Form = styled.form`
     width: 100%;
     padding: 0.5rem;
     font-size: 1rem;
+    min-height: 48px;
     border: 1px solid black;
+    @media (max-width: 700px) {
+      font-size: 1.6rem;
+      padding: 1rem;
+    }
     &:focus {
       outline: 0;
       border-color: var(--red);
@@ -45,6 +53,10 @@ const Form = styled.form`
     font-size: 2rem;
     font-weight: 600;
     padding: 0.5rem 1.2rem;
+    min-height: 48px;
+    @media (max-width: 700px) {
+      width: 100%;
+    }
   }
   fieldset {
     border: 0;
