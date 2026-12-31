@@ -13,6 +13,12 @@ const PaginationStyles = styled.div`
   & > * {
     margin: 0;
     padding: 15px 30px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    @media (max-width: 700px) {
+      padding: 1.2rem 1.4rem;
+    }
     border-right: 1px solid var(--lightGray);
     &:last-child {
       border-right: 0;

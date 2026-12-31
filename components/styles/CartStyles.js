@@ -9,7 +9,8 @@ const CartStyles = styled.div`
   top: 0;
   right: 0;
   width: 40%;
-  min-width: 500px;
+  min-width: min(500px, 100vw);
+  max-width: 100vw;
   bottom: 0;
   transform: translateX(100%);
   transition: all 0.3s;
@@ -23,6 +24,10 @@ const CartStyles = styled.div`
     margin-bottom: 2rem;
     padding-bottom: 2rem;
   }
+  @media (max-width: 700px) {
+    width: 100vw;
+    padding: 1.6rem;
+  }
   footer {
     border-top: 10px double var(--black);
     margin-top: 2rem;
@@ -34,6 +39,11 @@ const CartStyles = styled.div`
     font-weight: 900;
     p {
       margin: 0;
+    }
+    @media (max-width: 700px) {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      font-size: 2.4rem;
     }
   }
   ul {

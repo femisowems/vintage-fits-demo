@@ -6,9 +6,22 @@ const CartItemStyles = styled.li`
   padding: 1rem 0;
   border-bottom: 1px solid var(--lightGray);
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: start;
   img {
     margin-right: 1rem;
+    @media (max-width: 700px) {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      margin-right: 0;
+    }
+  }
+  h3 {
+    @media (max-width: 700px) {
+      font-size: 1.6rem;
+    }
   }
   h3,
   p {

@@ -34,7 +34,7 @@ const USER_ORDERS_QUERY = gql`
 
 const OrderUl = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   grid-gap: 4rem;
   padding: 0;
   margin-top: 4rem;
