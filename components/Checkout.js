@@ -14,6 +14,7 @@ import { useRouter } from 'next/dist/client/router';
 import { useCart } from '../lib/cartState';
 import SickButton from './styles/SickButton';
 import { CURRENT_USER_QUERY } from './User';
+import { demoMode } from '../config';
 
 const CheckoutFormStyles = styled.form`
   box-shadow: 0 1px 2px 2px rgba(0, 0, 0, 0.04);
@@ -103,6 +104,32 @@ function CheckoutForm() {
   );
 }
 
+function DemoCheckout() {
+  const router = useRouter();
+  const { closeCart } = useCart();
+  const [checkout, { loading }] = useMutation(CREATE_ORDER_MUTATION, {
+    refetchQueries: [{ query: CURRENT_USER_QUERY }],
+  });
+  async function handleDemoCheckout() {
+    await checkout({ variables: { token: 'demo-token' } });
+    closeCart();
+    router.push('/orders');
+  }
+  return (
+    <CheckoutFormStyles
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleDemoCheckout();
+      }}
+    >
+      <p style={{ fontSize: '1.2rem' }}>
+        Demo checkout — no card needed, nothing is charged.
+      </p>
+      <SickButton disabled={loading}>Check Out Now (Demo)</SickButton>
+    </CheckoutFormStyles>
+  );
+}
+
 function Checkout() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -110,6 +137,7 @@ function Checkout() {
   }, []);
 
   if (!mounted) return null;
+  if (demoMode) return <DemoCheckout />;
 
   return (
     <Elements stripe={stripeLib}>
