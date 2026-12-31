@@ -2,20 +2,8 @@ import PropTypes from 'prop-types';
 import styled, { createGlobalStyle } from 'styled-components';
 import Header from './Header';
 import Cart from './Cart';
+import DemoPopup from './DemoPopup';
 import { demoMode } from '../config';
-
-const DemoBanner = styled.p`
-  margin: 0;
-  padding: 0.8rem 2rem;
-  text-align: center;
-  font-size: 1.3rem;
-  line-height: 1.45;
-  @media (max-width: 700px) {
-    padding: 0.8rem 1.2rem;
-  }
-  background: var(--black);
-  color: white;
-`;
 
 const GlobalStyles = createGlobalStyle`
   @font-face {
@@ -82,12 +70,7 @@ export default function Page({ children }) {
   return (
     <div>
       <GlobalStyles />
-      {demoMode && (
-        <DemoBanner>
-          Demo mode — sample catalogue, cart and checkout are simulated. No
-          real orders or payments.
-        </DemoBanner>
-      )}
+      {demoMode && <DemoPopup />}
       <Header />
       <Cart />
       <InnerStyles>{children}</InnerStyles>
